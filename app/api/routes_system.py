@@ -11,18 +11,14 @@ router = APIRouter(prefix="/api/v1", tags=["system"])
 
 @router.get("/health", response_model=HealthResponse, summary="Estado del servicio")
 def health_check(settings: Settings = Depends(get_settings)) -> HealthResponse:
-    """Devuelve el estado de la API, disponibilidad del modelo ML y política BYOK."""
+    """Devuelve el estado de la API y la disponibilidad del modelo ML local."""
     return HealthResponse(
         status="ok",
         app_name=settings.app_name,
         version=settings.app_version,
         environment=settings.app_env,
         model_ready=settings.model_path.exists(),
-        byok_required=not settings.server_ai_enabled,
-        server_ai_enabled=settings.server_ai_enabled,
-        default_openrouter_model=settings.openrouter_default_model,
-        available_models=list(settings.openrouter_available_models),
-        max_photos=settings.max_photos,
+        external_api_required=False,
     )
 
 

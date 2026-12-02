@@ -1,4 +1,4 @@
-"""Punto de entrada de la aplicación FastAPI AutoJusto."""
+"""Punto de entrada de la aplicación FastAPI CalCar."""
 
 from fastapi import Depends, FastAPI
 
@@ -13,8 +13,8 @@ def create_app() -> FastAPI:
         title=settings.app_name,
         version=settings.app_version,
         description=(
-            "Tasador de coches de segunda mano para particulares en España. "
-            "Fase 1: núcleo API, configuración BYOK y cálculo de distintivo DGT."
+            "Tasador de coches de segunda mano para particulares en España (100 % ML local con LightGBM). "
+            "Fase 1: núcleo API, configuración base y cálculo de distintivo DGT."
         ),
     )
     application.include_router(system_router)

@@ -1,1 +1,1 @@
-"""Suite de pruebas de AutoJusto."""
+"""Suite de pruebas de CalCar."""

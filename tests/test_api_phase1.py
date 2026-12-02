@@ -17,7 +17,7 @@ def test_root_endpoint() -> None:
     response = client.get("/")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["app_name"] == "AutoJusto"
+    assert payload["app_name"] == "CalCar"
     assert payload["health_url"] == "/api/v1/health"
 
 
@@ -27,11 +27,9 @@ def test_health_endpoint() -> None:
     assert response.status_code == 200
     payload = response.json()
     assert payload["status"] == "ok"
+    assert payload["app_name"] == "CalCar"
     assert payload["model_ready"] is False
-    assert payload["byok_required"] is True
-    assert payload["server_ai_enabled"] is False
-    assert payload["max_photos"] == 20
-    assert payload["default_openrouter_model"] == "google/gemini-2.5-flash"
+    assert payload["external_api_required"] is False
 
 
 def test_dgt_label_endpoint_valid_cases() -> None:

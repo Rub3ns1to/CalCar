@@ -8,18 +8,14 @@ from app.services.dgt import DGTLabel, FuelType
 
 
 class HealthResponse(BaseModel):
-    """Estado general del servicio y capacidades activas."""
+    """Estado general del servicio y disponibilidad del modelo ML."""
 
     status: Literal["ok"]
     app_name: str
     version: str
     environment: str
     model_ready: bool
-    byok_required: bool
-    server_ai_enabled: bool
-    default_openrouter_model: str
-    available_models: list[str]
-    max_photos: int
+    external_api_required: bool = False
 
 
 class DGTLabelResponse(BaseModel):

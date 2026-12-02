@@ -1,1 +1,1 @@
-"""Núcleo de la aplicación web AutoJusto."""
+"""Núcleo de la aplicación web CalCar."""
