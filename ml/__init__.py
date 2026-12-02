@@ -1,1 +1,1 @@
-"""Módulo de Machine Learning (el pipeline de entrenamiento se añadirá en la Fase 2)."""
+"""Pipeline de Machine Learning de CalCar (esquema, datos y entrenamiento LightGBM)."""

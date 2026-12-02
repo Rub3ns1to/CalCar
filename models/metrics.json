@@ -1,0 +1,71 @@
+{
+  "model_type": "LGBMRegressor",
+  "target_transform": "log1p",
+  "trained_at_utc": "2026-12-02T19:37:29.866677+00:00",
+  "reference_year": 2026,
+  "training_snapshot_year": 2021,
+  "dataset": {
+    "source": "kaggle_csv",
+    "source_file": "data/raw/coches-de-segunda-mano-sample.csv",
+    "raw_rows": 50000,
+    "clean_rows": 47921,
+    "dropped_rows": 2079,
+    "duplicates_removed": 319,
+    "snapshot_year": 2021,
+    "p2p_dealer_ratio": 0.9124,
+    "market_inflation_factor": 1.1,
+    "country_filtered_to_spain": true,
+    "mapped_columns": {
+      "make": "make",
+      "model": "model",
+      "year": "year",
+      "km": "kms",
+      "fuel": "fuel",
+      "transmission": "shift",
+      "power_cv": "power",
+      "province": "province",
+      "price_eur": "price",
+      "publish_date": "publish_date",
+      "country": "country",
+      "seller_type": "is_professional"
+    },
+    "dgt_auto_computed": 47921,
+    "unique_makes": 72,
+    "unique_models": 876,
+    "year_min": 1995,
+    "year_max": 2021,
+    "price_median_raw_eur": 11990.0,
+    "price_median_eur": 12344.77,
+    "seller_type_summary": {
+      "True": 32549,
+      "False": 17451
+    }
+  },
+  "splits": {
+    "train_rows": 34502,
+    "val_rows": 3834,
+    "test_rows": 9585
+  },
+  "metrics": {
+    "mae_eur": 1811.45,
+    "median_ae_eur": 1028.16,
+    "rmse_eur": 3517.4,
+    "r2": 0.9352,
+    "mape_pct": 15.02
+  },
+  "best_iteration": 225,
+  "shap_ready": true,
+  "feature_importance": {
+    "car_age": 0.5146,
+    "power_cv": 0.1743,
+    "dgt_label": 0.0915,
+    "model": 0.075,
+    "km": 0.0452,
+    "make": 0.0408,
+    "transmission": 0.024,
+    "make_model": 0.0131,
+    "km_per_year": 0.0097,
+    "fuel": 0.006,
+    "province": 0.0058
+  }
+}

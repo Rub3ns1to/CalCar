@@ -7,7 +7,7 @@ Aplicación web orientada a portfolio (**ASIR + Máster en IA y Big Data**) para
 ## Estado del proyecto (Roadmap incremental)
 
 - [x] **Fase 1 · Base del proyecto**: estructura de carpetas, configuración limpia 100 % local, servicio oficial de etiqueta DGT, API inicial con FastAPI y tests unitarios.
-- [ ] **Fase 2 · Dataset y Machine Learning**: generador sintético realista de España, cargador compatible con CSV de Kaggle y entrenamiento LightGBM (`car_price_pipeline.joblib` + métricas MAE/RMSE/R²).
+- [x] **Fase 2 · Dataset y Machine Learning**: generador sintético realista de España, cargador compatible con CSV de Kaggle y entrenamiento LightGBM (`car_price_pipeline.joblib` + métricas MAE/RMSE/R²).
 - [ ] **Fase 3 · Motor de tasación local**: rangos P2P, comparativa compraventa, explicabilidad (TreeSHAP), curva a 3 años, checklist guiado de estado y redactor local de anuncios para Wallapop/Coches.net.
 - [ ] **Fase 4 · Frontend deportivo/agresivo**: interfaz responsive (HTML + Tailwind CSS + Chart.js), carga de coche de ejemplo y dashboard interactivo.
 - [ ] **Fase 5 · Contenerización ASIR**: `Dockerfile` endurecido y `docker-compose.yml` para despliegue en un comando.
@@ -62,3 +62,34 @@ Endpoints disponibles en esta fase:
 ```bash
 pytest -v
 ```
+
+---
+
+## Dataset y entrenamiento del modelo (Fase 2)
+
+El módulo `ml/` entrena un modelo **LightGBM** (`models/car_price_pipeline.joblib`) y guarda sus métricas de evaluación en `models/metrics.json`:
+
+1. **Con un CSV real de Kaggle (recomendado):**
+   - Coloca cualquier archivo `.csv` de coches de segunda mano en España dentro de `data/raw/`.
+   - Inspecciona cómo se mapean sus columnas automáticamente:
+     ```bash
+     python -m ml.data_loader --inspect data/raw/tu_dataset.csv
+     ```
+   - Entrena el modelo (detecta automáticamente el CSV de `data/raw/`):
+     ```bash
+     python -m ml.train
+     ```
+
+2. **Sin CSV descargado (fallback sintético realista):**
+   - Si `data/raw/` está vacío (o ejecutando `python -m ml.train --force-synthetic`), se genera automáticamente un dataset calibrado de 20.000 vehículos del mercado español en `data/processed/synthetic_spain_cars.csv`.
+
+### Pipeline y métricas con dataset real de España
+
+Entrenado sobre **`coches-de-segunda-mano-sample.csv`** (`50.000` anuncios de España → **`47.921` registros limpios** tras filtrar anomalías y eliminar `319` duplicados):
+
+- **Mitigación de *temporal drift*:** se entrena con `car_age` relativa a la fecha de publicación del anuncio (`snapshot_year = 2021`) en lugar de `year` absoluto, permitiendo tasar vehículos matriculados hasta `2026`.
+- **Calibración a particulares (P2P):** ajuste empírico de anuncios profesionales frente a particulares (`ratio = 0.9124`) y actualización de mercado `2021 → 2026` (`×1.10`).
+- **Resultados en test intacto (`9.585` vehículos):**
+  - **R²:** `0.9352`
+  - **MAE:** `1.811,45 €` | **Mediana AE:** `1.028,16 €`
+  - **RMSE:** `3.517,40 €` | **MAPE:** `15.02 %`
