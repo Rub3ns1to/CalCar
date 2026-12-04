@@ -1,0 +1,61 @@
+services:
+  api:
+    build: .
+    container_name: calcar-api
+    expose:
+      - "8002"
+    environment:
+      PORT: "8002"
+      APP_ENV: production
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/api/v1/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+    restart: unless-stopped
+    networks:
+      - calcar-net
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: calcar-proxy
+    ports:
+      - "8002:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./static:/usr/share/nginx/static:ro
+    restart: unless-stopped
+    networks:
+      - calcar-net
+
+  trainer:
+    build: .
+    container_name: calcar-trainer
+    profiles:
+      - train
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    command: ["python", "-m", "ml.train"]
+    networks:
+      - calcar-net
+
+networks:
+  calcar-net:
+    driver: bridge

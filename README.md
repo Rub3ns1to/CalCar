@@ -10,7 +10,7 @@ Aplicación web orientada a portfolio (**ASIR + Máster en IA y Big Data**) para
 - [x] **Fase 2 · Dataset y Machine Learning**: generador sintético realista de España, cargador compatible con CSV de Kaggle y entrenamiento LightGBM (`car_price_pipeline.joblib` + métricas MAE/RMSE/R²).
 - [x] **Fase 3 · Motor de tasación local**: rangos P2P, comparativa compraventa, explicabilidad (TreeSHAP), curva a 3 años, checklist guiado de estado y redactor local de anuncios para Wallapop/Coches.net.
 - [x] **Fase 4 · Frontend deportivo/agresivo**: interfaz responsive (HTML + Tailwind CSS + Chart.js), carga de coche de ejemplo y dashboard interactivo.
-- [ ] **Fase 5 · Contenerización ASIR**: `Dockerfile` endurecido y `docker-compose.yml` para despliegue en un comando.
+- [x] **Fase 5 · Contenerización ASIR**: `Dockerfile` endurecido y `docker-compose.yml` para despliegue en un comando.
 - [ ] **Fase 6 · Pruebas end-to-end y pulido final**.
 
 ---
@@ -68,6 +68,27 @@ Endpoints disponibles (API v1):
 ```bash
 pytest -v
 ```
+
+---
+
+## Arranque en 1 comando con Docker Compose (puerto 8002)
+
+Levanta la pila completa (**Nginx** como reverse proxy con caché/Gzip y cabeceras de seguridad → **FastAPI + LightGBM** en red interna):
+
+```bash
+docker compose up --build
+```
+
+Abre en tu navegador: **http://127.0.0.1:8002**
+
+- **Arquitectura de contenedores:**
+  - `calcar-proxy` (`nginx:1.27-alpine`): único servicio expuesto al host en el puerto `8002`, sirve `/static/` con caché y reenvía la API a `api:8002`.
+  - `calcar-api` (`Dockerfile` multi-stage, usuario no-root `UID 1000`, `HEALTHCHECK`): ejecuta FastAPI y monta `./models` y `./data`. Si no encuentra `.joblib` en disco (por ejemplo al desplegar en Render), entrena un modelo inicial automáticamente al arrancar.
+- **Reentrenar el modelo desde Docker (perfil `train`):**
+  ```bash
+  docker compose --profile train run --rm trainer
+  ```
+- **Despliegue en Render (Web Service Docker):** el `Dockerfile` respeta automáticamente la variable `${PORT}` asignada por Render y auto-entrena el modelo si el repositorio no incluye `.joblib`.
 
 ---
 
