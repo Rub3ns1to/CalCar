@@ -3,6 +3,7 @@
 from fastapi import Depends, FastAPI
 
 from app.api.routes_system import router as system_router
+from app.api.routes_valuation import router as valuation_router
 from app.config import Settings, get_settings
 
 
@@ -14,19 +15,28 @@ def create_app() -> FastAPI:
         version=settings.app_version,
         description=(
             "Tasador de coches de segunda mano para particulares en España (100 % ML local con LightGBM). "
-            "Fase 1: núcleo API, configuración base y cálculo de distintivo DGT."
+            "Fase 3: motor de tasación P2P, comparativa con compraventa, explicabilidad TreeSHAP, "
+            "curva de depreciación a 3 años y redactor de anuncios."
         ),
     )
     application.include_router(system_router)
+    application.include_router(valuation_router)
 
     @application.get("/", tags=["system"], summary="Información inicial")
     def root(cfg: Settings = Depends(get_settings)) -> dict[str, object]:
         return {
             "app_name": cfg.app_name,
             "version": cfg.app_version,
-            "phase": "Fase 1 · Base del proyecto",
+            "phase": "Fase 3 · Motor de tasación local y redactor de anuncios",
             "docs_url": "/docs",
             "health_url": "/api/v1/health",
+            "endpoints": {
+                "catalog": "/api/v1/catalog",
+                "model_info": "/api/v1/model-info",
+                "valuate": "/api/v1/valuate",
+                "generate_ad": "/api/v1/generate-ad",
+                "dgt_label": "/api/v1/dgt-label",
+            },
         }
 
     return application

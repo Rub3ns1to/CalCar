@@ -8,7 +8,7 @@ Aplicación web orientada a portfolio (**ASIR + Máster en IA y Big Data**) para
 
 - [x] **Fase 1 · Base del proyecto**: estructura de carpetas, configuración limpia 100 % local, servicio oficial de etiqueta DGT, API inicial con FastAPI y tests unitarios.
 - [x] **Fase 2 · Dataset y Machine Learning**: generador sintético realista de España, cargador compatible con CSV de Kaggle y entrenamiento LightGBM (`car_price_pipeline.joblib` + métricas MAE/RMSE/R²).
-- [ ] **Fase 3 · Motor de tasación local**: rangos P2P, comparativa compraventa, explicabilidad (TreeSHAP), curva a 3 años, checklist guiado de estado y redactor local de anuncios para Wallapop/Coches.net.
+- [x] **Fase 3 · Motor de tasación local**: rangos P2P, comparativa compraventa, explicabilidad (TreeSHAP), curva a 3 años, checklist guiado de estado y redactor local de anuncios para Wallapop/Coches.net.
 - [ ] **Fase 4 · Frontend deportivo/agresivo**: interfaz responsive (HTML + Tailwind CSS + Chart.js), carga de coche de ejemplo y dashboard interactivo.
 - [ ] **Fase 5 · Contenerización ASIR**: `Dockerfile` endurecido y `docker-compose.yml` para despliegue en un comando.
 - [ ] **Fase 6 · Pruebas end-to-end y pulido final**.
@@ -51,11 +51,15 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Endpoints disponibles en esta fase:
-- `GET /` — Información básica del servicio
+Endpoints disponibles (API v1):
+- `GET /` — Información general del servicio
 - `GET /docs` — Documentación interactiva Swagger UI
 - `GET /api/v1/health` — Estado del servicio y disponibilidad del modelo ML
 - `GET /api/v1/dgt-label?year=2019&fuel=Gasolina` — Cálculo automático de distintivo ambiental DGT
+- `GET /api/v1/catalog` — Marcas, modelos, provincias y coches de ejemplo
+- `GET /api/v1/model-info` — Métricas e importancia de variables del modelo LightGBM
+- `POST /api/v1/valuate` — Tasación P2P, comparativa compraventa (15–25 %), factores TreeSHAP y depreciación a 3 años
+- `POST /api/v1/generate-ad` — Redactor local de anuncios listos para Wallapop o Coches.net
 
 ### 3. Ejecutar los tests
 
