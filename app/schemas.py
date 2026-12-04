@@ -196,4 +196,4 @@ class AdGenerationResponse(BaseModel):
     full_text: str
     highlights: list[str]
     suggested_price_eur: int
-    generator_mode: Literal["local_smart_template"] = "local_smart_template"
+    generator_mode: Literal["local_smart_template", "hybrid_gemini_notes"] = "local_smart_template"

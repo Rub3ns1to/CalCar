@@ -1,6 +1,6 @@
 """Endpoints de tasación, catálogo, métricas del modelo y redactor de anuncios."""
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 
 from app.config import Settings, get_settings
 from app.schemas import (
@@ -54,10 +54,25 @@ def valuate(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
+def _extract_client_ip(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        return forwarded.split(",")[0].strip() or "unknown"
+    return request.client.host if request.client else "unknown"
+
+
 @router.post("/generate-ad", response_model=AdGenerationResponse, summary="Redactar anuncio")
-def generate_ad(payload: AdGenerationRequest) -> AdGenerationResponse:
+def generate_ad(
+    payload: AdGenerationRequest,
+    http_request: Request,
+    settings: Settings = Depends(get_settings),
+) -> AdGenerationResponse:
     """Redacta un anuncio estructurado listo para publicar en Wallapop o Coches.net."""
     try:
-        return generate_classified_ad(payload)
+        return generate_classified_ad(
+            payload,
+            settings=settings,
+            client_ip=_extract_client_ip(http_request),
+        )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc

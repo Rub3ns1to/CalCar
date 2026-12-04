@@ -24,6 +24,17 @@ class Settings(BaseSettings):
     model_path: Path = Path("models/car_price_pipeline.joblib")
     metrics_path: Path = Path("models/metrics.json")
 
+    # Pulido opcional de notas del anuncio con Google AI Studio (100 % opcional, sin tarjeta en plan gratuito).
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash-lite"
+    gemini_timeout_seconds: float = 4.0
+    gemini_rate_limit_per_hour: int = 10
+
+    @property
+    def gemini_notes_enabled(self) -> bool:
+        """Indica si está configurada una clave de Google AI Studio para pulir notas."""
+        return bool(self.gemini_api_key.strip())
+
 
 @lru_cache
 def get_settings() -> Settings:
