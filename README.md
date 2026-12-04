@@ -9,7 +9,7 @@ Aplicación web orientada a portfolio (**ASIR + Máster en IA y Big Data**) para
 - [x] **Fase 1 · Base del proyecto**: estructura de carpetas, configuración limpia 100 % local, servicio oficial de etiqueta DGT, API inicial con FastAPI y tests unitarios.
 - [x] **Fase 2 · Dataset y Machine Learning**: generador sintético realista de España, cargador compatible con CSV de Kaggle y entrenamiento LightGBM (`car_price_pipeline.joblib` + métricas MAE/RMSE/R²).
 - [x] **Fase 3 · Motor de tasación local**: rangos P2P, comparativa compraventa, explicabilidad (TreeSHAP), curva a 3 años, checklist guiado de estado y redactor local de anuncios para Wallapop/Coches.net.
-- [ ] **Fase 4 · Frontend deportivo/agresivo**: interfaz responsive (HTML + Tailwind CSS + Chart.js), carga de coche de ejemplo y dashboard interactivo.
+- [x] **Fase 4 · Frontend deportivo/agresivo**: interfaz responsive (HTML + Tailwind CSS + Chart.js), carga de coche de ejemplo y dashboard interactivo.
 - [ ] **Fase 5 · Contenerización ASIR**: `Dockerfile` endurecido y `docker-compose.yml` para despliegue en un comando.
 - [ ] **Fase 6 · Pruebas end-to-end y pulido final**.
 
@@ -25,7 +25,7 @@ Aplicación web orientada a portfolio (**ASIR + Máster en IA y Big Data**) para
 
 ---
 
-## Arranque en local (Fase 1)
+## Arranque en local
 
 ### 1. Crear entorno virtual e instalar dependencias
 
@@ -45,14 +45,16 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Ejecutar el servidor FastAPI
+### 2. Ejecutar la aplicación web (puerto 8000)
 
 ```bash
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --port 8000
 ```
 
+Abre en tu navegador: **http://127.0.0.1:8000**
+
 Endpoints disponibles (API v1):
-- `GET /` — Información general del servicio
+- `GET /` — Interfaz web CalCar (`index.html`)
 - `GET /docs` — Documentación interactiva Swagger UI
 - `GET /api/v1/health` — Estado del servicio y disponibilidad del modelo ML
 - `GET /api/v1/dgt-label?year=2019&fuel=Gasolina` — Cálculo automático de distintivo ambiental DGT

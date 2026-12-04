@@ -1,0 +1,155 @@
+:root {
+  --bg-asphalt: #0B0D11;
+  --bg-surface: #131720;
+  --bg-elevated: #1A202D;
+  --border-subtle: #262F42;
+  --crimson: #EF233C;
+  --crimson-hover: #FF334B;
+  --amber: #F59E0B;
+  --emerald: #10B981;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+}
+
+body {
+  background-color: var(--bg-asphalt);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(239, 35, 60, 0.14), transparent 70%),
+    linear-gradient(to right, rgba(38, 47, 66, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 47, 66, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 42px 42px, 42px 42px;
+  color: var(--text-main);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cta-glow {
+  box-shadow: 0 10px 28px -6px rgba(239, 35, 60, 0.45);
+}
+
+.cta-glow:hover:not(:disabled) {
+  box-shadow: 0 14px 34px -6px rgba(255, 51, 75, 0.62);
+}
+
+.card-crimson-glow {
+  box-shadow: 0 0 0 1px rgba(239, 35, 60, 0.55), 0 18px 36px -14px rgba(239, 35, 60, 0.35);
+}
+
+/* Badges oficiales de distintivo ambiental DGT */
+.dgt-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 9999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.75rem;
+  line-height: 1;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.dgt-0 {
+  background: #0284C7;
+  color: #FFFFFF;
+}
+
+.dgt-eco {
+  background: linear-gradient(135deg, #0284C7 50%, #16A34A 50%);
+  color: #FFFFFF;
+}
+
+.dgt-c {
+  background: #16A34A;
+  color: #FFFFFF;
+}
+
+.dgt-b {
+  background: #EAB308;
+  color: #111827;
+}
+
+.dgt-none {
+  background: #475569;
+  color: #F8FAFC;
+}
+
+/* Pills y controles segmentados */
+.seg-btn {
+  background: #1A202D;
+  border: 1px solid #262F42;
+  color: #94A3B8;
+  transition: all 0.15s ease;
+}
+
+.seg-btn:hover {
+  border-color: #3E4C6A;
+  color: #F8FAFC;
+}
+
+.seg-btn.is-active {
+  background: rgba(239, 35, 60, 0.16);
+  border-color: #EF233C;
+  color: #FFFFFF;
+  box-shadow: inset 0 0 0 1px rgba(239, 35, 60, 0.35);
+}
+
+.check-pill {
+  background: #1A202D;
+  border: 1px solid #262F42;
+  color: #CBD5E1;
+  transition: all 0.15s ease;
+}
+
+.check-pill:hover {
+  border-color: #3E4C6A;
+}
+
+.check-pill.is-checked {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.65);
+  color: #ECFDF5;
+}
+
+.input-error {
+  border-color: #EF233C !important;
+  box-shadow: 0 0 0 2px rgba(239, 35, 60, 0.25) !important;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.28s ease-out both;
+}
+
+/* Scrollbar discreto oscuro */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0D11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262F42;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3B4966;
+}

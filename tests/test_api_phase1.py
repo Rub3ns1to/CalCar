@@ -22,9 +22,8 @@ def test_root_endpoint() -> None:
     client = _build_test_client()
     response = client.get("/")
     assert response.status_code == 200
-    payload = response.json()
-    assert payload["app_name"] == "CalCar"
-    assert payload["health_url"] == "/api/v1/health"
+    assert "text/html" in response.headers["content-type"]
+    assert "CalCar" in response.text
 
 
 def test_health_endpoint(tmp_path: Path) -> None:

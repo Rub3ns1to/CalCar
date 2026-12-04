@@ -1,10 +1,16 @@
 """Punto de entrada de la aplicación FastAPI CalCar."""
 
-from fastapi import Depends, FastAPI
+from pathlib import Path
+
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.routes_system import router as system_router
 from app.api.routes_valuation import router as valuation_router
-from app.config import Settings, get_settings
+from app.config import get_settings
+
+STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
 
 def create_app() -> FastAPI:
@@ -15,29 +21,19 @@ def create_app() -> FastAPI:
         version=settings.app_version,
         description=(
             "Tasador de coches de segunda mano para particulares en España (100 % ML local con LightGBM). "
-            "Fase 3: motor de tasación P2P, comparativa con compraventa, explicabilidad TreeSHAP, "
+            "Fase 4: interfaz web deportiva, motor de tasación P2P, explicabilidad TreeSHAP, "
             "curva de depreciación a 3 años y redactor de anuncios."
         ),
     )
     application.include_router(system_router)
     application.include_router(valuation_router)
 
-    @application.get("/", tags=["system"], summary="Información inicial")
-    def root(cfg: Settings = Depends(get_settings)) -> dict[str, object]:
-        return {
-            "app_name": cfg.app_name,
-            "version": cfg.app_version,
-            "phase": "Fase 3 · Motor de tasación local y redactor de anuncios",
-            "docs_url": "/docs",
-            "health_url": "/api/v1/health",
-            "endpoints": {
-                "catalog": "/api/v1/catalog",
-                "model_info": "/api/v1/model-info",
-                "valuate": "/api/v1/valuate",
-                "generate_ad": "/api/v1/generate-ad",
-                "dgt_label": "/api/v1/dgt-label",
-            },
-        }
+    if STATIC_DIR.exists():
+        application.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+    @application.get("/", include_in_schema=False)
+    def root() -> FileResponse:
+        return FileResponse(STATIC_DIR / "index.html")
 
     return application
 
