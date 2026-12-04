@@ -46,7 +46,7 @@ USER appuser
 
 EXPOSE 8002
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=25s --retries=3 \
+HEALTHCHECK --interval=10s --timeout=5s --start-period=45s --retries=5 \
     CMD python -c "import os, urllib.request; p = os.environ.get('PORT', '8002'); urllib.request.urlopen(f'http://127.0.0.1:{p}/api/v1/health', timeout=3)"
 
 CMD ["python", "scripts/docker_entrypoint.py"]

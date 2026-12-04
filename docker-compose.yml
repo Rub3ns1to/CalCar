@@ -21,10 +21,10 @@ services:
           "-c",
           "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/api/v1/health', timeout=3)",
         ]
-      interval: 30s
+      interval: 10s
       timeout: 5s
-      retries: 3
-      start_period: 25s
+      retries: 5
+      start_period: 45s
     restart: unless-stopped
     networks:
       - calcar-net

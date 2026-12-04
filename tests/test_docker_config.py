@@ -62,3 +62,8 @@ def test_docker_entrypoint_ensure_model_exists(tmp_path: Path, monkeypatch) -> N
     # Si ya existe, lo reutiliza y no vuelve a entrenar.
     assert docker_entrypoint.ensure_model_exists(model_path, metrics_path) is False
     assert len(calls) == 1
+
+
+def test_requirements_pins_compatible_opentelemetry() -> None:
+    reqs = (ROOT_DIR / "requirements.txt").read_text(encoding="utf-8")
+    assert "opentelemetry-api>=1.44,<1.46" in reqs
