@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,18 +17,6 @@
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
             display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
           },
-          colors: {
-            carbon: {
-              950: '#0B0D11',
-              900: '#131720',
-              800: '#1A202D',
-              700: '#262F42',
-            },
-            crimson: {
-              500: '#EF233C',
-              400: '#FF334B',
-            },
-          },
         },
       },
     };
@@ -36,12 +24,12 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="/static/css/styles.css" />
 </head>
-<body class="min-h-screen font-sans antialiased selection:bg-[#EF233C]/30 selection:text-white">
-  <!-- Barra superior -->
-  <header class="border-b border-[#262F42] bg-[#0B0D11]/90 backdrop-blur-md sticky top-0 z-30">
+<body class="min-h-screen bg-[#F3F4F6] text-[#111827] font-sans antialiased selection:bg-[#DC1E35]/20 selection:text-[#111827]">
+  <!-- Barra superior deportiva en negro asfalto -->
+  <header class="bg-[#12151C] text-white border-b-2 border-[#DC1E35] sticky top-0 z-30 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div class="flex items-center gap-3.5">
-        <div class="h-11 w-11 rounded-xl bg-[#131720] border border-[#EF233C]/60 flex items-center justify-center shadow-lg shrink-0">
+        <div class="h-11 w-11 rounded-xl bg-[#1A1F29] border border-[#DC1E35]/70 flex items-center justify-center shadow shrink-0">
           <svg viewBox="0 0 64 64" class="w-8 h-8" role="img" aria-label="Logo CalCar">
             <path d="M14 40 A 19 19 0 0 1 50 40" fill="none" stroke="#262F42" stroke-width="4" stroke-linecap="round"/>
             <path d="M14 40 A 19 19 0 0 1 46 25" fill="none" stroke="#EF233C" stroke-width="4" stroke-linecap="round"/>
@@ -56,28 +44,28 @@
             <h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
               Cal<span class="text-[#EF233C]">Car</span>
             </h1>
-            <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EF233C]/15 text-[#FF5A6E] border border-[#EF233C]/35">
-              España · Particulares
+            <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/15">
+              Mercado España
             </span>
           </div>
-          <p class="text-xs sm:text-sm text-[#94A3B8]">
-            Tasador de coches con LightGBM y explicabilidad TreeSHAP
+          <p class="text-xs sm:text-sm text-slate-300">
+            Tasador de coches de segunda mano entre particulares
           </p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5">
-        <button id="open-model-modal-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#131720] hover:bg-[#1A202D] text-slate-200 border border-[#262F42] transition">
+        <button id="open-model-modal-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1E2430] hover:bg-[#283040] text-slate-100 border border-slate-700 transition">
           <svg class="w-3.5 h-3.5 text-[#EF233C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
           </svg>
-          Métricas del modelo
+          Datos del modelo
         </button>
-        <span id="engine-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#131720] text-slate-300 border border-[#262F42]">
-          <span class="h-2 w-2 rounded-full bg-slate-500"></span>
-          Cargando motor...
+        <span id="engine-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#1E2430] text-slate-200 border border-slate-700">
+          <span class="h-2 w-2 rounded-full bg-slate-400"></span>
+          Cargando tasador...
         </span>
-        <span class="hidden md:inline text-xs text-[#94A3B8] border-l border-[#262F42] pl-2.5">
+        <span class="hidden md:inline text-xs text-slate-300 border-l border-slate-700 pl-2.5">
           Por <strong class="font-semibold text-white">Rubén García Núñez</strong>
         </span>
       </div>
@@ -88,16 +76,16 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
       <!-- Panel izquierdo: formulario -->
-      <section class="lg:col-span-5 bg-[#131720] rounded-2xl border border-[#262F42] shadow-2xl p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#262F42]">
+      <section class="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E2E6EC]">
           <div>
-            <h2 class="font-display text-lg font-bold text-white">Datos del vehículo</h2>
-            <p id="sample-indicator" class="text-xs text-[#94A3B8] mt-0.5">
-              Completa la ficha o prueba con un coche real
+            <h2 class="font-display text-lg font-bold text-[#111827]">Datos de tu coche</h2>
+            <p id="sample-indicator" class="text-xs text-[#64748B] mt-0.5">
+              Rellena la ficha o prueba con un vehículo real
             </p>
           </div>
-          <button id="load-sample-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1A202D] hover:bg-[#222A3A] text-white border border-[#EF233C]/50 hover:border-[#EF233C] transition">
-            <svg class="w-3.5 h-3.5 text-[#EF233C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button id="load-sample-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F8FAFC] hover:bg-[#FEF2F2] text-[#111827] border border-[#D8DEE8] hover:border-[#DC1E35] transition">
+            <svg class="w-3.5 h-3.5 text-[#DC1E35]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
             </svg>
             Cargar coche de ejemplo
@@ -105,67 +93,67 @@
         </div>
 
         <form id="valuation-form" class="space-y-5 mt-5" novalidate>
-          <!-- Paso 1: Identificación -->
+          <!-- Paso 1: Tu coche -->
           <div class="space-y-3">
             <div class="flex items-center gap-2">
-              <span class="h-5 w-5 rounded-full bg-[#EF233C] text-white text-[11px] font-bold inline-flex items-center justify-center">1</span>
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Identificación</span>
+              <span class="h-5 w-5 rounded-full bg-[#12151C] text-white text-[11px] font-bold inline-flex items-center justify-center">1</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#334155]">Tu coche</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="make" class="block text-xs font-medium text-[#94A3B8] mb-1">Marca</label>
-                <select id="make" name="make" required class="w-full rounded-xl bg-[#1A202D] border border-[#262F42] px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#EF233C]">
+                <label for="make" class="block text-xs font-medium text-[#475569] mb-1">Marca</label>
+                <select id="make" name="make" required class="w-full rounded-xl bg-white border border-[#D8DEE8] px-3 py-2.5 text-sm text-[#111827] focus:outline-none focus:border-[#DC1E35]">
                   <option value="">Cargando marcas...</option>
                 </select>
               </div>
               <div>
-                <label for="model" class="block text-xs font-medium text-[#94A3B8] mb-1">Modelo</label>
-                <select id="model" name="model" required class="w-full rounded-xl bg-[#1A202D] border border-[#262F42] px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#EF233C]">
+                <label for="model" class="block text-xs font-medium text-[#475569] mb-1">Modelo</label>
+                <select id="model" name="model" required class="w-full rounded-xl bg-white border border-[#D8DEE8] px-3 py-2.5 text-sm text-[#111827] focus:outline-none focus:border-[#DC1E35]">
                   <option value="">Selecciona marca</option>
                 </select>
               </div>
             </div>
 
             <div id="custom-model-wrapper" class="hidden">
-              <label for="custom-model" class="block text-xs font-medium text-[#94A3B8] mb-1">Nombre del modelo (manual)</label>
-              <input id="custom-model" type="text" maxlength="80" placeholder="Ej. Formentor, Model Y, Austral..." class="w-full rounded-xl bg-[#1A202D] border border-[#262F42] px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#EF233C]" />
+              <label for="custom-model" class="block text-xs font-medium text-[#475569] mb-1">Nombre del modelo (manual)</label>
+              <input id="custom-model" type="text" maxlength="80" placeholder="Ej. Formentor, Model Y, Austral..." class="w-full rounded-xl bg-white border border-[#D8DEE8] px-3 py-2.5 text-sm text-[#111827] placeholder-slate-400 focus:outline-none focus:border-[#DC1E35]" />
             </div>
 
             <div>
-              <label for="province" class="block text-xs font-medium text-[#94A3B8] mb-1">Provincia</label>
-              <select id="province" name="province" required class="w-full rounded-xl bg-[#1A202D] border border-[#262F42] px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#EF233C]">
+              <label for="province" class="block text-xs font-medium text-[#475569] mb-1">Provincia</label>
+              <select id="province" name="province" required class="w-full rounded-xl bg-white border border-[#D8DEE8] px-3 py-2.5 text-sm text-[#111827] focus:outline-none focus:border-[#DC1E35]">
                 <option value="Madrid">Madrid</option>
               </select>
             </div>
           </div>
 
-          <!-- Paso 2: Motor, uso y DGT -->
-          <div class="space-y-3.5 pt-4 border-t border-[#262F42]">
+          <!-- Paso 2: Motor, kilómetros y etiqueta DGT -->
+          <div class="space-y-3.5 pt-4 border-t border-[#E2E6EC]">
             <div class="flex items-center gap-2">
-              <span class="h-5 w-5 rounded-full bg-[#EF233C] text-white text-[11px] font-bold inline-flex items-center justify-center">2</span>
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Motor, uso y etiqueta DGT</span>
+              <span class="h-5 w-5 rounded-full bg-[#12151C] text-white text-[11px] font-bold inline-flex items-center justify-center">2</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#334155]">Motor, kilómetros y etiqueta DGT</span>
             </div>
 
             <div class="grid grid-cols-3 gap-2.5">
               <div>
-                <label for="year" class="block text-xs font-medium text-[#94A3B8] mb-1">Año</label>
-                <input id="year" name="year" type="number" min="1995" max="2026" value="2020" required class="w-full rounded-xl bg-[#1A202D] border border-[#262F42] px-3 py-2.5 text-sm text-white tabular-nums focus:outline-none focus:border-[#EF233C]" />
+                <label for="year" class="block text-xs font-medium text-[#475569] mb-1">Año</label>
+                <input id="year" name="year" type="number" min="1995" max="2026" value="2020" required class="w-full rounded-xl bg-white border border-[#D8DEE8] px-3 py-2.5 text-sm text-[#111827] tabular-nums focus:outline-none focus:border-[#DC1E35]" />
               </div>
               <div>
-                <label for="km" class="block text-xs font-medium text-[#94A3B8] mb-1">Kilómetros</label>
-                <input id="km" name="km" type="number" min="0" max="500000" step="500" value="68000" required class="w-full rounded-xl bg-[#1A202D] border border-[#262F42] px-3 py-2.5 text-sm text-white tabular-nums focus:outline-none focus:border-[#EF233C]" />
+                <label for="km" class="block text-xs font-medium text-[#475569] mb-1">Kilómetros</label>
+                <input id="km" name="km" type="number" min="0" max="500000" step="500" value="68000" required class="w-full rounded-xl bg-white border border-[#D8DEE8] px-3 py-2.5 text-sm text-[#111827] tabular-nums focus:outline-none focus:border-[#DC1E35]" />
               </div>
               <div>
-                <label for="power_cv" class="block text-xs font-medium text-[#94A3B8] mb-1">Potencia (CV)</label>
-                <input id="power_cv" name="power_cv" type="number" min="45" max="650" value="130" required class="w-full rounded-xl bg-[#1A202D] border border-[#262F42] px-3 py-2.5 text-sm text-white tabular-nums focus:outline-none focus:border-[#EF233C]" />
+                <label for="power_cv" class="block text-xs font-medium text-[#475569] mb-1">Potencia (CV)</label>
+                <input id="power_cv" name="power_cv" type="number" min="45" max="650" value="130" required class="w-full rounded-xl bg-white border border-[#D8DEE8] px-3 py-2.5 text-sm text-[#111827] tabular-nums focus:outline-none focus:border-[#DC1E35]" />
               </div>
             </div>
-            <p id="power-hint" class="text-[11px] text-[#94A3B8] -mt-1.5"></p>
+            <p id="power-hint" class="text-[11px] text-[#64748B] -mt-1.5"></p>
 
             <!-- Combustible -->
             <div>
-              <span class="block text-xs font-medium text-[#94A3B8] mb-1.5">Combustible</span>
+              <span class="block text-xs font-medium text-[#475569] mb-1.5">Combustible</span>
               <div id="fuel-group" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <button type="button" data-fuel="Gasolina" class="seg-btn is-active rounded-xl px-2.5 py-2 text-xs font-semibold text-center">Gasolina</button>
                 <button type="button" data-fuel="Diésel" class="seg-btn rounded-xl px-2.5 py-2 text-xs font-semibold text-center">Diésel</button>
@@ -176,7 +164,7 @@
 
             <!-- Transmisión -->
             <div>
-              <span class="block text-xs font-medium text-[#94A3B8] mb-1.5">Transmisión</span>
+              <span class="block text-xs font-medium text-[#475569] mb-1.5">Cambio</span>
               <div id="transmission-group" class="grid grid-cols-2 gap-2">
                 <button type="button" data-transmission="Manual" class="seg-btn is-active rounded-xl px-3 py-2 text-xs font-semibold text-center">Manual</button>
                 <button type="button" data-transmission="Automático" class="seg-btn rounded-xl px-3 py-2 text-xs font-semibold text-center">Automático</button>
@@ -184,81 +172,97 @@
             </div>
 
             <!-- Etiqueta DGT -->
-            <div class="rounded-xl bg-[#1A202D]/80 border border-[#262F42] p-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E6EC] p-3 flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-2.5">
                 <span id="dgt-badge-preview" class="dgt-badge dgt-c">Etiqueta C</span>
                 <div>
-                  <div class="text-xs font-semibold text-white">Distintivo DGT</div>
-                  <div id="dgt-mode-label" class="text-[11px] text-[#94A3B8]">Cálculo automático</div>
+                  <div class="text-xs font-semibold text-[#111827]">Distintivo DGT</div>
+                  <div id="dgt-mode-label" class="text-[11px] text-[#64748B]">Cálculo automático</div>
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
-                <select id="dgt_label" aria-label="Etiqueta DGT" class="rounded-lg bg-[#131720] border border-[#262F42] px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#EF233C]">
+                <select id="dgt_label" aria-label="Etiqueta DGT" class="rounded-lg bg-white border border-[#D8DEE8] px-2.5 py-1.5 text-xs text-[#111827] focus:outline-none focus:border-[#DC1E35]">
                   <option value="0">0 Emisiones</option>
                   <option value="ECO">ECO</option>
                   <option value="C" selected>C</option>
                   <option value="B">B</option>
                   <option value="Sin etiqueta">Sin etiqueta</option>
                 </select>
-                <button id="dgt-reset-btn" type="button" title="Volver al cálculo automático" class="hidden px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-[#262F42] hover:bg-[#344059] text-slate-200 transition">
+                <button id="dgt-reset-btn" type="button" title="Volver al cálculo automático" class="hidden px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-[#E2E8F0] hover:bg-[#CBD5E1] text-[#111827] transition">
                   Auto
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Paso 3: Estado real y checklist -->
-          <div class="space-y-3 pt-4 border-t border-[#262F42]">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="h-5 w-5 rounded-full bg-[#EF233C] text-white text-[11px] font-bold inline-flex items-center justify-center">3</span>
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Estado y mantenimiento</span>
-              </div>
-              <span class="text-[11px] text-[#94A3B8]">100 % local</span>
+          <!-- Paso 3: Estado y fotos del coche -->
+          <div class="space-y-3.5 pt-4 border-t border-[#E2E6EC]">
+            <div class="flex items-center gap-2">
+              <span class="h-5 w-5 rounded-full bg-[#12151C] text-white text-[11px] font-bold inline-flex items-center justify-center">3</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#334155]">Estado y fotos del coche</span>
             </div>
 
             <div id="condition-group" class="grid grid-cols-3 gap-2">
               <button type="button" data-condition="Excelente" class="seg-btn rounded-xl px-2.5 py-2 text-center">
                 <div class="text-xs font-bold">Excelente</div>
-                <div class="text-[10px] text-[#94A3B8]">Impecable</div>
+                <div class="text-[10px] opacity-75">Impecable</div>
               </button>
               <button type="button" data-condition="Bueno" class="seg-btn is-active rounded-xl px-2.5 py-2 text-center">
                 <div class="text-xs font-bold">Bueno</div>
-                <div class="text-[10px] text-[#94A3B8]">Uso normal</div>
+                <div class="text-[10px] opacity-75">Uso normal</div>
               </button>
               <button type="button" data-condition="Regular" class="seg-btn rounded-xl px-2.5 py-2 text-center">
                 <div class="text-xs font-bold">Regular</div>
-                <div class="text-[10px] text-[#94A3B8]">Con detalles</div>
+                <div class="text-[10px] opacity-75">Con detalles</div>
               </button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <label class="check-pill rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer select-none">
-                <input type="checkbox" name="bodywork_clean" class="accent-[#10B981] rounded" />
+                <input type="checkbox" name="bodywork_clean" class="accent-[#059669] rounded" />
                 <span>Chapa y pintura sin daños</span>
               </label>
               <label class="check-pill rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer select-none">
-                <input type="checkbox" name="interior_well_kept" class="accent-[#10B981] rounded" />
+                <input type="checkbox" name="interior_well_kept" class="accent-[#059669] rounded" />
                 <span>Interior muy cuidado</span>
               </label>
               <label class="check-pill rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer select-none">
-                <input type="checkbox" name="tires_good" class="accent-[#10B981] rounded" />
+                <input type="checkbox" name="tires_good" class="accent-[#059669] rounded" />
                 <span>Neumáticos en buen estado</span>
               </label>
               <label class="check-pill rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer select-none">
-                <input type="checkbox" name="maintenance_up_to_date" class="accent-[#10B981] rounded" />
+                <input type="checkbox" name="maintenance_up_to_date" class="accent-[#059669] rounded" />
                 <span>ITV y mantenimiento al día</span>
               </label>
               <label class="check-pill sm:col-span-2 rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer select-none">
-                <input type="checkbox" name="single_owner" class="accent-[#10B981] rounded" />
+                <input type="checkbox" name="single_owner" class="accent-[#059669] rounded" />
                 <span>Único propietario</span>
               </label>
             </div>
+
+            <!-- Fotos opcionales del vehículo (ampliables) -->
+            <div class="pt-2 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[#334155]">Fotos del coche (opcional)</span>
+                <span id="photo-counter" class="text-[11px] font-semibold text-[#64748B] tabular-nums">0 / 20 fotos</span>
+              </div>
+              <input id="photo-input" type="file" accept="image/*" multiple class="hidden" />
+              <div id="photo-dropzone" role="button" tabindex="0" class="photo-dropzone rounded-xl p-3.5 text-center cursor-pointer">
+                <div class="text-xs font-semibold text-[#111827]">
+                  Arrastra tus fotos o <span class="text-[#DC1E35] underline">selecciónalas aquí</span>
+                </div>
+                <p class="text-[11px] text-[#64748B] mt-0.5">
+                  Solo se guardan en tu navegador; haz clic en cualquier foto para ampliarla.
+                </p>
+              </div>
+              <p id="photo-limit-notice" class="hidden text-[11px] font-medium text-[#D97706]"></p>
+              <div id="photo-grid" class="hidden grid grid-cols-4 gap-2"></div>
+            </div>
           </div>
 
-          <div id="form-error" class="hidden rounded-xl bg-[#EF233C]/15 border border-[#EF233C]/50 px-3.5 py-2.5 text-xs text-[#FF8A98]"></div>
+          <div id="form-error" class="hidden rounded-xl bg-[#FEF2F2] border border-[#FECACA] px-3.5 py-2.5 text-xs font-medium text-[#B91C1C]"></div>
 
-          <button id="submit-btn" type="submit" class="w-full py-3.5 px-5 rounded-xl bg-[#EF233C] hover:bg-[#FF334B] text-white font-display font-bold text-sm tracking-wide uppercase transition cta-glow disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+          <button id="submit-btn" type="submit" class="btn-racing w-full py-3.5 px-5 rounded-xl font-display font-bold text-sm tracking-wide uppercase disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-sm">
             <span>Calcular precio justo</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
@@ -270,35 +274,35 @@
       <!-- Panel derecho: dashboard de resultados -->
       <section class="lg:col-span-7 space-y-6">
         <!-- Estado vacío inicial -->
-        <div id="empty-state" class="bg-[#131720] rounded-2xl border border-[#262F42] p-6 sm:p-8 text-center">
-          <div class="mx-auto h-14 w-14 rounded-2xl bg-[#EF233C]/15 border border-[#EF233C]/40 flex items-center justify-center mb-4">
-            <svg class="w-7 h-7 text-[#EF233C]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+        <div id="empty-state" class="surface-card rounded-2xl p-6 sm:p-8 text-center">
+          <div class="mx-auto h-14 w-14 rounded-2xl bg-[#12151C] border-b-2 border-[#DC1E35] flex items-center justify-center mb-4">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
             </svg>
           </div>
-          <h2 class="font-display text-2xl font-bold text-white">
-            Descubre el precio real de tu coche entre particulares
+          <h2 class="font-display text-2xl font-bold text-[#111827]">
+            Calcula cuánto vale realmente tu coche en el mercado particular
           </h2>
-          <p class="text-sm text-[#94A3B8] max-w-xl mx-auto mt-2 leading-relaxed">
-            Entrenado con datos reales del mercado español para evitar tasaciones a la baja de compraventas. Obtén rangos de publicación, explicabilidad por factores y un anuncio listo para publicar.
+          <p class="text-sm text-[#64748B] max-w-xl mx-auto mt-2 leading-relaxed">
+            Basado en miles de anuncios reales de España para que no regales dinero a un compraventa. Descubre a qué precio publicarlo en Wallapop o Coches.net y genera tu anuncio al instante.
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 text-left">
-            <div class="rounded-xl bg-[#1A202D] border border-[#262F42] p-4">
-              <div class="text-xs font-bold uppercase tracking-wider text-[#EF233C]">Rangos P2P</div>
-              <p class="text-xs text-[#94A3B8] mt-1">Venta rápida, precio justo de mercado y margen realista para regateo.</p>
+            <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E6EC] p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#DC1E35]">Precios reales</div>
+              <p class="text-xs text-[#64748B] mt-1">Venta rápida, precio justo entre particulares y margen para negociar.</p>
             </div>
-            <div class="rounded-xl bg-[#1A202D] border border-[#262F42] p-4">
-              <div class="text-xs font-bold uppercase tracking-wider text-[#10B981]">TreeSHAP + 3 años</div>
-              <p class="text-xs text-[#94A3B8] mt-1">Gráficos claros de qué suma/resta euros y depreciación proyectada.</p>
+            <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E6EC] p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#059669]">Desglose claro</div>
+              <p class="text-xs text-[#64748B] mt-1">Cuánto suma o resta cada detalle y valor estimado a 3 años.</p>
             </div>
-            <div class="rounded-xl bg-[#1A202D] border border-[#262F42] p-4">
-              <div class="text-xs font-bold uppercase tracking-wider text-[#F59E0B]">Anuncio listo</div>
-              <p class="text-xs text-[#94A3B8] mt-1">Redacción automática para copiar y pegar en Wallapop o Coches.net.</p>
+            <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E6EC] p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#12151C]">Anuncio listo</div>
+              <p class="text-xs text-[#64748B] mt-1">Texto estructurado para copiar y pegar en Wallapop o Coches.net.</p>
             </div>
           </div>
 
-          <button id="hero-sample-btn" type="button" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#EF233C] hover:bg-[#FF334B] text-white text-sm font-semibold transition cta-glow">
+          <button id="hero-sample-btn" type="button" class="btn-racing mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm">
             Probar con coche de ejemplo
           </button>
         </div>
@@ -306,129 +310,132 @@
         <!-- Dashboard de resultados -->
         <div id="results-dashboard" class="hidden space-y-5 fade-in-up">
           <!-- Cabecera del vehículo tasado -->
-          <div class="bg-[#131720] rounded-2xl border border-[#262F42] p-5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 id="res-vehicle-title" class="font-display text-xl sm:text-2xl font-bold text-white"></h2>
-              <p id="res-vehicle-meta" class="text-xs sm:text-sm text-[#94A3B8] mt-0.5"></p>
+          <div class="surface-card rounded-2xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 id="res-vehicle-title" class="font-display text-xl sm:text-2xl font-bold text-[#111827]"></h2>
+                <p id="res-vehicle-meta" class="text-xs sm:text-sm text-[#64748B] mt-0.5"></p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="res-dgt-badge" class="dgt-badge dgt-c"></span>
+                <span id="res-condition-pill" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F8FAFC] border border-[#E2E6EC] text-[#334155]"></span>
+              </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="res-dgt-badge" class="dgt-badge dgt-c"></span>
-              <span id="res-condition-pill" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#1A202D] border border-[#262F42] text-slate-200"></span>
-            </div>
+            <div id="res-photo-strip" class="hidden flex items-center gap-2 overflow-x-auto pt-2 border-t border-[#E2E6EC]"></div>
           </div>
 
           <!-- 3 Tarjetas de precios recomendados -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-[#131720] rounded-2xl border border-[#262F42] p-4 flex flex-col justify-between">
+            <div class="surface-card rounded-2xl p-4 flex flex-col justify-between">
               <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8]">Venta rápida</div>
-                <div id="price-fast-sale" class="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums mt-1.5"></div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Venta rápida</div>
+                <div id="price-fast-sale" class="font-display text-2xl sm:text-3xl font-bold text-[#111827] tabular-nums mt-1.5"></div>
               </div>
-              <p class="text-xs text-[#94A3B8] mt-2">Ideal para vender en pocos días con alta demanda.</p>
+              <p class="text-xs text-[#64748B] mt-2">Precio competitivo para venderlo en pocos días.</p>
             </div>
 
-            <div class="bg-[#131720] rounded-2xl card-crimson-glow p-4 flex flex-col justify-between relative overflow-hidden">
+            <div class="price-hero-card rounded-2xl p-4 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF5A6E]">Precio justo P2P</span>
-                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#EF233C]/20 text-[#FF8A98]">Óptimo</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Precio justo particular</span>
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#DC1E35] text-white">Óptimo</span>
                 </div>
                 <div id="price-fair" class="font-display text-3xl sm:text-4xl font-bold text-white tabular-nums mt-1.5"></div>
               </div>
-              <p id="price-fair-range" class="text-xs font-medium text-slate-200 mt-2"></p>
+              <p id="price-fair-range" class="text-xs font-medium text-slate-300 mt-2"></p>
             </div>
 
-            <div class="bg-[#131720] rounded-2xl border border-[#262F42] p-4 flex flex-col justify-between">
+            <div class="surface-card rounded-2xl p-4 flex flex-col justify-between">
               <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-[#F59E0B]">Sugerido para publicar</div>
-                <div id="price-listing" class="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums mt-1.5"></div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#D97706]">Sugerido para publicar</div>
+                <div id="price-listing" class="font-display text-2xl sm:text-3xl font-bold text-[#111827] tabular-nums mt-1.5"></div>
               </div>
-              <p id="price-negotiation-hint" class="text-xs text-[#94A3B8] mt-2"></p>
+              <p id="price-negotiation-hint" class="text-xs text-[#64748B] mt-2"></p>
             </div>
           </div>
 
           <!-- Comparativa Compraventa Profesional -->
-          <div class="bg-[#131720] rounded-2xl border border-[#262F42] p-5">
+          <div class="surface-card rounded-2xl p-5">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
                 <div class="flex items-center gap-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-[#10B981]">Ventaja frente a compraventa</span>
-                  <span id="dealer-discount-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#1A202D] border border-[#262F42] text-slate-300"></span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#059669]">Frente a un compraventa</span>
+                  <span id="dealer-discount-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F8FAFC] border border-[#E2E6EC] text-[#334155]"></span>
                 </div>
-                <p class="text-xs text-[#94A3B8] mt-1">
-                  Un tasador profesional suele descontar entre un 15 % y un 25 % para revender con margen.
+                <p class="text-xs text-[#64748B] mt-1">
+                  Un compraventa suele ofrecer entre un 15 % y un 25 % menos para revenderlo con margen.
                 </p>
               </div>
               <div class="sm:text-right shrink-0">
-                <div class="text-[11px] text-[#94A3B8]">Dinero extra que ganas por tu cuenta</div>
-                <div id="dealer-savings" class="font-display text-2xl font-bold text-[#10B981] tabular-nums"></div>
+                <div class="text-[11px] text-[#64748B]">Dinero extra que ganas vendiéndolo tú</div>
+                <div id="dealer-savings" class="font-display text-2xl font-bold text-[#059669] tabular-nums"></div>
               </div>
             </div>
 
             <div class="mt-4 space-y-2">
-              <div class="h-3 w-full rounded-full bg-[#1A202D] border border-[#262F42] overflow-hidden flex">
-                <div id="dealer-bar-fill" class="h-full bg-slate-500 transition-all duration-500" style="width: 80%"></div>
-                <div class="h-full flex-1 bg-gradient-to-r from-[#10B981]/80 to-[#10B981]"></div>
+              <div class="h-3 w-full rounded-full bg-[#E2E8F0] overflow-hidden flex">
+                <div id="dealer-bar-fill" class="h-full bg-[#64748B] transition-all duration-500" style="width: 80%"></div>
+                <div class="h-full flex-1 bg-[#059669]"></div>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
                 <span id="dealer-offer-range"></span>
-                <span id="dealer-fair-ref" class="font-semibold text-white"></span>
+                <span id="dealer-fair-ref" class="font-semibold text-[#111827]"></span>
               </div>
             </div>
           </div>
 
           <!-- Gráficos Chart.js -->
           <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
-            <div class="bg-[#131720] rounded-2xl border border-[#262F42] p-5 flex flex-col">
+            <div class="surface-card rounded-2xl p-5 flex flex-col">
               <div class="mb-3">
-                <h3 class="font-display text-base font-bold text-white">¿Qué suma y qué resta al precio?</h3>
-                <p id="base-ref-note" class="text-xs text-[#94A3B8] mt-0.5"></p>
+                <h3 class="font-display text-base font-bold text-[#111827]">Qué sube o baja el precio de tu coche</h3>
+                <p id="base-ref-note" class="text-xs text-[#64748B] mt-0.5"></p>
               </div>
               <div class="relative h-64 w-full">
                 <canvas id="factors-chart"></canvas>
               </div>
             </div>
 
-            <div class="bg-[#131720] rounded-2xl border border-[#262F42] p-5 flex flex-col">
+            <div class="surface-card rounded-2xl p-5 flex flex-col">
               <div class="mb-3">
-                <h3 class="font-display text-base font-bold text-white">Depreciación estimada a 3 años</h3>
-                <p id="annual-km-note" class="text-xs text-[#94A3B8] mt-0.5"></p>
+                <h3 class="font-display text-base font-bold text-[#111827]">Valor estimado en los próximos 3 años</h3>
+                <p id="annual-km-note" class="text-xs text-[#64748B] mt-0.5"></p>
               </div>
               <div class="relative h-48 w-full">
                 <canvas id="depreciation-chart"></canvas>
               </div>
-              <div id="depreciation-table" class="grid grid-cols-4 gap-2 mt-3 pt-3 border-t border-[#262F42] text-center"></div>
+              <div id="depreciation-table" class="grid grid-cols-4 gap-2 mt-3 pt-3 border-t border-[#E2E6EC] text-center"></div>
             </div>
           </div>
 
           <!-- Generador de anuncio bajo demanda -->
-          <div class="bg-[#131720] rounded-2xl border border-[#262F42] p-5">
+          <div class="surface-card rounded-2xl p-5">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
-                <h3 class="font-display text-base font-bold text-white">Redactar anuncio para publicar</h3>
-                <p class="text-xs text-[#94A3B8] mt-0.5">
-                  Texto optimizado con los datos del coche y el precio recomendado de publicación.
+                <h3 class="font-display text-base font-bold text-[#111827]">Anuncio listo para Wallapop o Coches.net</h3>
+                <p class="text-xs text-[#64748B] mt-0.5">
+                  Redacta automáticamente un anuncio con los datos de tu coche y el precio recomendado.
                 </p>
               </div>
-              <div id="ad-platform-group" class="inline-flex rounded-xl bg-[#1A202D] border border-[#262F42] p-1">
+              <div id="ad-platform-group" class="inline-flex rounded-xl bg-[#F8FAFC] border border-[#D8DEE8] p-1 gap-1">
                 <button type="button" data-platform="wallapop" class="seg-btn is-active rounded-lg px-3 py-1.5 text-xs font-semibold border-0">Wallapop</button>
                 <button type="button" data-platform="coches_net" class="seg-btn rounded-lg px-3 py-1.5 text-xs font-semibold border-0">Coches.net</button>
               </div>
             </div>
 
             <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
-              <input id="ad-extra-notes" type="text" maxlength="400" placeholder="Observaciones opcionales (ej. correa cambiada, siempre en garaje, 2 llaves...)" class="flex-1 rounded-xl bg-[#1A202D] border border-[#262F42] px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#EF233C]" />
-              <button id="generate-ad-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#EF233C] hover:bg-[#FF334B] text-white text-xs sm:text-sm font-bold transition shrink-0">
+              <input id="ad-extra-notes" type="text" maxlength="400" placeholder="Observaciones opcionales (ej. correa cambiada, siempre en garaje, 2 llaves...)" class="flex-1 rounded-xl bg-white border border-[#D8DEE8] px-3.5 py-2.5 text-xs sm:text-sm text-[#111827] placeholder-slate-400 focus:outline-none focus:border-[#DC1E35]" />
+              <button id="generate-ad-btn" type="button" class="btn-racing px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shrink-0">
                 Redactar anuncio para publicar
               </button>
             </div>
 
-            <div id="ad-result-box" class="hidden mt-4 pt-4 border-t border-[#262F42] space-y-3 fade-in-up">
+            <div id="ad-result-box" class="hidden mt-4 pt-4 border-t border-[#E2E6EC] space-y-3 fade-in-up">
               <div id="ad-highlights" class="flex flex-wrap gap-1.5"></div>
-              <textarea id="ad-textarea" rows="10" readonly class="w-full rounded-xl bg-[#0B0D11] border border-[#262F42] p-3.5 text-xs sm:text-sm text-slate-100 leading-relaxed focus:outline-none focus:border-[#EF233C]"></textarea>
+              <textarea id="ad-textarea" rows="10" readonly class="w-full rounded-xl bg-[#F8FAFC] border border-[#D8DEE8] p-3.5 text-xs sm:text-sm text-[#1E293B] leading-relaxed focus:outline-none focus:border-[#DC1E35]"></textarea>
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-[11px] text-[#94A3B8]">Listo para pegar directamente en la plataforma elegida</span>
-                <button id="copy-ad-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#10B981] hover:bg-[#059669] text-[#052E1F] text-xs font-bold transition">
+                <span class="text-[11px] text-[#64748B]">Listo para pegar directamente en la plataforma elegida</span>
+                <button id="copy-ad-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold transition">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184" />
                   </svg>
@@ -442,21 +449,38 @@
     </div>
   </main>
 
-  <!-- Modal Métricas del modelo -->
-  <div id="model-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#131720] border border-[#262F42] rounded-2xl max-w-xl w-full p-6 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-[#262F42]">
-        <h3 class="font-display text-lg font-bold text-white">Métricas del modelo LightGBM</h3>
-        <button id="close-model-modal-btn" type="button" class="p-1.5 rounded-lg text-[#94A3B8] hover:text-white hover:bg-[#1A202D] transition" aria-label="Cerrar">
+  <!-- Modal Datos del modelo -->
+  <div id="model-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-[#E2E6EC] rounded-2xl max-w-xl w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-[#E2E6EC]">
+        <h3 class="font-display text-lg font-bold text-[#111827]">Datos y precisión del tasador</h3>
+        <button id="close-model-modal-btn" type="button" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#111827] hover:bg-[#F3F4F6] transition" aria-label="Cerrar">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
-      <div id="model-modal-body" class="mt-4 text-sm text-slate-200 space-y-4">
-        <p class="text-xs text-[#94A3B8]">Cargando métricas...</p>
+      <div id="model-modal-body" class="mt-4 text-sm text-[#334155] space-y-4">
+        <p class="text-xs text-[#64748B]">Cargando métricas...</p>
       </div>
     </div>
+  </div>
+
+  <!-- Visor Lightbox a pantalla completa para ampliar fotos -->
+  <div id="photo-lightbox" class="hidden fixed inset-0 z-50 lightbox-backdrop flex flex-col items-center justify-center p-4">
+    <button id="lightbox-close" type="button" aria-label="Cerrar visor" class="absolute top-4 right-4 h-10 w-10 rounded-full bg-white/10 hover:bg-[#DC1E35] text-white text-xl font-bold flex items-center justify-center transition">
+      ×
+    </button>
+    <div class="relative max-w-5xl w-full flex items-center justify-center">
+      <button id="lightbox-prev" type="button" aria-label="Foto anterior" class="hidden absolute left-2 sm:left-4 h-11 w-11 rounded-full bg-black/60 hover:bg-[#DC1E35] text-white text-xl font-bold flex items-center justify-center transition">
+        ‹
+      </button>
+      <img id="lightbox-img" src="" alt="Foto ampliada del coche" class="max-h-[82vh] max-w-full rounded-xl object-contain shadow-2xl border border-white/10" />
+      <button id="lightbox-next" type="button" aria-label="Siguiente foto" class="hidden absolute right-2 sm:right-4 h-11 w-11 rounded-full bg-black/60 hover:bg-[#DC1E35] text-white text-xl font-bold flex items-center justify-center transition">
+        ›
+      </button>
+    </div>
+    <p id="lightbox-caption" class="mt-3 text-xs sm:text-sm text-slate-200 font-medium"></p>
   </div>
 
   <script type="module" src="/static/js/app.js"></script>

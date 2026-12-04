@@ -45,13 +45,13 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Ejecutar la aplicación web (puerto 8000)
+### 2. Ejecutar la aplicación web (puerto 8002)
 
 ```bash
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --port 8002
 ```
 
-Abre en tu navegador: **http://127.0.0.1:8000**
+Abre en tu navegador: **http://127.0.0.1:8002**
 
 Endpoints disponibles (API v1):
 - `GET /` — Interfaz web CalCar (`index.html`)

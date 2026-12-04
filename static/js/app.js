@@ -12,6 +12,7 @@ import {
 import { renderDepreciationChart, renderFactorsChart } from './charts.js';
 import { getDgtBadgeInfo } from './dgt.js';
 import { VehicleFormController } from './form.js';
+import { PhotoGalleryController } from './photos.js';
 
 let lastPayload = null;
 let lastValuation = null;
@@ -30,7 +31,7 @@ function escapeHtml(text) {
     .replaceAll("'", '&#039;');
 }
 
-function renderDashboard(result) {
+function renderDashboard(result, photoCtrl) {
   document.getElementById('empty-state').classList.add('hidden');
   const dashboard = document.getElementById('results-dashboard');
   dashboard.classList.remove('hidden');
@@ -52,6 +53,9 @@ function renderDashboard(result) {
   document.getElementById('res-condition-pill').textContent =
     `Estado ${v.condition} (${sign}${p.condition_adjustment_pct.toFixed(1)} %)`;
 
+  // Mostrar tira de fotos subidas (clicables para ampliar en Lightbox)
+  photoCtrl.renderResultStrip(document.getElementById('res-photo-strip'));
+
   document.getElementById('price-fast-sale').textContent = formatEur(p.fast_sale_price_eur);
   document.getElementById('price-fair').textContent = formatEur(p.fair_price_eur);
   document.getElementById('price-fair-range').textContent =
@@ -71,7 +75,7 @@ function renderDashboard(result) {
     `Venta particular: ${formatEur(p.fair_price_eur)}`;
 
   document.getElementById('base-ref-note').textContent =
-    `Impacto en € respecto al precio base medio de mercado (${formatEur(result.base_market_reference_eur)})`;
+    `Impacto en € respecto al valor medio de referencia (${formatEur(result.base_market_reference_eur)})`;
   renderFactorsChart(document.getElementById('factors-chart'), result.factors);
 
   document.getElementById('annual-km-note').textContent =
@@ -82,12 +86,12 @@ function renderDashboard(result) {
   depTable.innerHTML = '';
   result.depreciation_3y.forEach((pt) => {
     const cell = document.createElement('div');
-    cell.className = 'rounded-xl bg-[#1A202D] border border-[#262F42] p-2';
-    const dropText = pt.offset_years === 0 ? 'Base' : `-${pt.cumulative_drop_pct} %`;
+    cell.className = 'rounded-xl bg-[#F8FAFC] border border-[#E2E6EC] p-2';
+    const dropText = pt.offset_years === 0 ? 'Actual' : `-${pt.cumulative_drop_pct} %`;
     cell.innerHTML = `
-      <div class="text-[10px] font-bold uppercase text-[#94A3B8]">${escapeHtml(pt.label)}</div>
-      <div class="font-display text-xs sm:text-sm font-bold text-white tabular-nums mt-0.5">${escapeHtml(formatEur(pt.estimated_price_eur))}</div>
-      <div class="text-[10px] ${pt.offset_years === 0 ? 'text-[#10B981]' : 'text-[#FF8A98]'}">${escapeHtml(dropText)}</div>
+      <div class="text-[10px] font-bold uppercase text-[#64748B]">${escapeHtml(pt.label)}</div>
+      <div class="font-display text-xs sm:text-sm font-bold text-[#111827] tabular-nums mt-0.5">${escapeHtml(formatEur(pt.estimated_price_eur))}</div>
+      <div class="text-[10px] font-semibold ${pt.offset_years === 0 ? 'text-[#059669]' : 'text-[#DC1E35]'}">${escapeHtml(dropText)}</div>
     `;
     depTable.appendChild(cell);
   });
@@ -104,7 +108,7 @@ function renderAdResult(ad) {
   ad.highlights.forEach((item) => {
     const pill = document.createElement('span');
     pill.className =
-      'text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#10B981]/15 text-[#6EE7B7] border border-[#10B981]/30';
+      'text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]';
     pill.textContent = item;
     highlightsEl.appendChild(pill);
   });
@@ -124,7 +128,7 @@ function renderModelModal(info) {
     model: 'Modelo',
     km: 'Kilómetros',
     make: 'Marca',
-    transmission: 'Transmisión',
+    transmission: 'Cambio',
     make_model: 'Marca + Modelo',
     km_per_year: 'Km anuales',
     fuel: 'Combustible',
@@ -139,11 +143,11 @@ function renderModelModal(info) {
       return `
         <div class="space-y-1">
           <div class="flex justify-between text-xs">
-            <span class="text-slate-200 font-medium">${escapeHtml(label)}</span>
-            <span class="text-[#94A3B8] tabular-nums">${pct} %</span>
+            <span class="text-[#111827] font-medium">${escapeHtml(label)}</span>
+            <span class="text-[#64748B] tabular-nums">${pct} %</span>
           </div>
-          <div class="h-2 rounded-full bg-[#1A202D] overflow-hidden">
-            <div class="h-full bg-gradient-to-r from-[#EF233C] to-[#F59E0B] rounded-full" style="width:${width}%"></div>
+          <div class="h-2 rounded-full bg-[#E2E8F0] overflow-hidden">
+            <div class="h-full bg-[#DC1E35] rounded-full" style="width:${width}%"></div>
           </div>
         </div>
       `;
@@ -152,30 +156,30 @@ function renderModelModal(info) {
 
   document.getElementById('model-modal-body').innerHTML = `
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-      <div class="rounded-xl bg-[#1A202D] border border-[#262F42] p-3">
-        <div class="text-[11px] text-[#94A3B8]">R² test</div>
-        <div class="font-display text-lg font-bold text-[#10B981] tabular-nums">${Number(m.r2 || 0).toFixed(4)}</div>
+      <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E6EC] p-3">
+        <div class="text-[11px] text-[#64748B]">R² test</div>
+        <div class="font-display text-lg font-bold text-[#059669] tabular-nums">${Number(m.r2 || 0).toFixed(4)}</div>
       </div>
-      <div class="rounded-xl bg-[#1A202D] border border-[#262F42] p-3">
-        <div class="text-[11px] text-[#94A3B8]">Error mediano</div>
-        <div class="font-display text-lg font-bold text-white tabular-nums">${escapeHtml(formatEur(m.median_ae_eur || 0))}</div>
+      <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E6EC] p-3">
+        <div class="text-[11px] text-[#64748B]">Error mediano</div>
+        <div class="font-display text-lg font-bold text-[#111827] tabular-nums">${escapeHtml(formatEur(m.median_ae_eur || 0))}</div>
       </div>
-      <div class="rounded-xl bg-[#1A202D] border border-[#262F42] p-3">
-        <div class="text-[11px] text-[#94A3B8]">MAE</div>
-        <div class="font-display text-lg font-bold text-white tabular-nums">${escapeHtml(formatEur(m.mae_eur || 0))}</div>
+      <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E6EC] p-3">
+        <div class="text-[11px] text-[#64748B]">MAE</div>
+        <div class="font-display text-lg font-bold text-[#111827] tabular-nums">${escapeHtml(formatEur(m.mae_eur || 0))}</div>
       </div>
-      <div class="rounded-xl bg-[#1A202D] border border-[#262F42] p-3">
-        <div class="text-[11px] text-[#94A3B8]">RMSE</div>
-        <div class="font-display text-lg font-bold text-white tabular-nums">${escapeHtml(formatEur(m.rmse_eur || 0))}</div>
+      <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E6EC] p-3">
+        <div class="text-[11px] text-[#64748B]">RMSE</div>
+        <div class="font-display text-lg font-bold text-[#111827] tabular-nums">${escapeHtml(formatEur(m.rmse_eur || 0))}</div>
       </div>
     </div>
-    <div class="rounded-xl bg-[#1A202D]/70 border border-[#262F42] p-3 text-xs text-[#94A3B8] space-y-1">
-      <div><strong class="text-white">Algoritmo:</strong> ${escapeHtml(info.model_type)} (transformación logarítmica + TreeSHAP nativo)</div>
-      <div><strong class="text-white">Dataset entrenado:</strong> ${Number(info.clean_rows).toLocaleString('es-ES')} vehículos reales de España (${escapeHtml(info.dataset_source)})</div>
-      <div><strong class="text-white">Calibración temporal:</strong> snapshot ${escapeHtml(info.training_snapshot_year)} → referencia ${escapeHtml(info.reference_year)}</div>
+    <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E6EC] p-3 text-xs text-[#475569] space-y-1">
+      <div><strong class="text-[#111827]">Motor de cálculo:</strong> ${escapeHtml(info.model_type)} entrenado con datos reales</div>
+      <div><strong class="text-[#111827]">Muestra de mercado:</strong> ${Number(info.clean_rows).toLocaleString('es-ES')} vehículos de España (${escapeHtml(info.dataset_source)})</div>
+      <div><strong class="text-[#111827]">Calibración temporal:</strong> snapshot ${escapeHtml(info.training_snapshot_year)} → referencia ${escapeHtml(info.reference_year)}</div>
     </div>
     <div class="space-y-2">
-      <div class="text-xs font-bold uppercase tracking-wider text-slate-300">Variables más influyentes</div>
+      <div class="text-xs font-bold uppercase tracking-wider text-[#334155]">Variables más influyentes</div>
       ${barsHtml}
     </div>
   `;
@@ -193,6 +197,7 @@ async function copyTextToClipboard(text) {
 
 document.addEventListener('DOMContentLoaded', async () => {
   const formCtrl = new VehicleFormController();
+  const photoCtrl = new PhotoGalleryController();
   const statusBadge = document.getElementById('engine-status-badge');
   const submitBtn = document.getElementById('submit-btn');
 
@@ -207,7 +212,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const result = await postValuate(payload);
       lastPayload = payload;
       lastValuation = result;
-      renderDashboard(result);
+      renderDashboard(result, photoCtrl);
     } catch (err) {
       formCtrl.showError(err.message || 'No se pudo completar la tasación.');
     } finally {
@@ -222,15 +227,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (health.model_ready) {
       statusBadge.innerHTML =
-        '<span class="h-2 w-2 rounded-full bg-[#10B981]"></span> Motor LightGBM activo';
-      statusBadge.classList.add('border-[#10B981]/40', 'text-emerald-200');
+        '<span class="h-2 w-2 rounded-full bg-[#10B981]"></span> Tasador listo';
+      statusBadge.classList.add('border-emerald-700/70', 'text-emerald-200');
     } else {
       statusBadge.innerHTML =
-        '<span class="h-2 w-2 rounded-full bg-[#F59E0B]"></span> Modelo pendiente de entrenar';
+        '<span class="h-2 w-2 rounded-full bg-[#F59E0B]"></span> Modelo pendiente';
     }
   } catch (err) {
     statusBadge.innerHTML =
-      '<span class="h-2 w-2 rounded-full bg-[#EF233C]"></span> Error conectando con la API';
+      '<span class="h-2 w-2 rounded-full bg-[#EF233C]"></span> Error de conexión';
     formCtrl.showError(err.message || 'No se pudo cargar el catálogo de vehículos.');
   }
 

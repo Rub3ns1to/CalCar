@@ -19,6 +19,9 @@ def test_frontend_html_served_at_root() -> None:
         "generate-ad-btn",
         "copy-ad-btn",
         "load-sample-btn",
+        "photo-input",
+        "photo-grid",
+        "photo-lightbox",
     ):
         assert expected_id in html
 
@@ -33,6 +36,7 @@ def test_static_assets_are_served() -> None:
         "/static/js/dgt.js",
         "/static/js/form.js",
         "/static/js/charts.js",
+        "/static/js/photos.js",
     )
     for asset_path in assets:
         res = client.get(asset_path)
