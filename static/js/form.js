@@ -24,7 +24,6 @@ export class VehicleFormController {
     this.yearEl = document.getElementById('year');
     this.kmEl = document.getElementById('km');
     this.powerEl = document.getElementById('power_cv');
-    this.powerHintEl = document.getElementById('power-hint');
 
     this.dgtSelectEl = document.getElementById('dgt_label');
     this.dgtBadgeEl = document.getElementById('dgt-badge-preview');
@@ -64,20 +63,17 @@ export class VehicleFormController {
       this.makeEl.value = 'SEAT';
     }
     this._populateModelsForMake(this.makeEl.value, 'León');
-    this._updatePowerHint();
   }
 
   _bindEvents() {
     this.makeEl.addEventListener('change', () => {
       this._populateModelsForMake(this.makeEl.value);
-      this._updatePowerHint();
     });
 
     this.modelEl.addEventListener('change', () => {
       const isCustom = this.modelEl.value === CUSTOM_MODEL_VALUE;
       this.customModelWrapper.classList.toggle('hidden', !isCustom);
       if (isCustom) this.customModelEl.focus();
-      this._updatePowerHint();
     });
 
     document.querySelectorAll('#fuel-group button[data-fuel]').forEach((btn) => {
@@ -151,19 +147,6 @@ export class VehicleFormController {
     }
   }
 
-  _updatePowerHint() {
-    if (!this.catalog || !this.catalog.power_median_by_make_model) return;
-    const make = this.makeEl.value;
-    const model = this.modelEl.value;
-    const key = `${make}__${model}`;
-    const medianCv = this.catalog.power_median_by_make_model[key];
-    if (medianCv) {
-      this.powerHintEl.textContent = `Potencia típica para ${make} ${model}: ~${medianCv} CV`;
-    } else {
-      this.powerHintEl.textContent = '';
-    }
-  }
-
   _setFuel(fuel) {
     this.selectedFuel = fuel;
     document.querySelectorAll('#fuel-group button[data-fuel]').forEach((btn) => {
@@ -227,7 +210,6 @@ export class VehicleFormController {
     this._setTransmission(p.transmission);
     this._setCondition(p.condition);
     this._syncDgtPreview();
-    this._updatePowerHint();
 
     const checklist = p.checklist || {};
     this.form.querySelectorAll('.check-pill input[type="checkbox"]').forEach((cb) => {
